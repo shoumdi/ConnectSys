@@ -1,6 +1,8 @@
 <?php
-
 namespace App\Services;
+
+require_once dirname(__DIR__) . "/models/User.php";
+require_once dirname(__DIR__) . "/repositories/UserRepo.php";
 
 use App\Models\User;
 use App\Repositories\UserRepo;
@@ -33,6 +35,8 @@ class AuthService{
         $oldUser = $this->repo->findByEmail($email);
 
         if($oldUser) return false; // email already registred
+
+        // die('Reached here');
 
         $passhash = password_hash($password,PASSWORD_BCRYPT);
 

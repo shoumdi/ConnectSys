@@ -35,12 +35,11 @@ class AuthController extends Controller
 
         if (!$email || !$password || !$name) {
             http_response_code(400);
-            echo "Email and password are required.";
             return;
         }
 
         if ($this->service->register($name, $email, $password)) {
-            header("Location: /views/page/home.php");
+            header("Location: /connectsys/public/home");
             exit;
         }
 

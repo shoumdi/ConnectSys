@@ -1,5 +1,5 @@
 <?php
-define('BASE_URL', '/ConnectSys/');
+define('BASE_URL', '/connectsys/');
 ?>
 
 <!DOCTYPE html>
@@ -31,7 +31,7 @@ define('BASE_URL', '/ConnectSys/');
         <div class="align-items-center col-md-6 row justify-content-center align-items-center">
             <div class="w-75">
                 <h4 class="">ConnectSy</h4>
-                <form class="d-flex flex-column gap-3">
+                <form class="d-flex flex-column gap-3" method="post">
                     <div class="form-group">
                         <label for="femail">Email</label>
                         <input type="email" class="form-control" name="femail">
@@ -52,7 +52,7 @@ define('BASE_URL', '/ConnectSys/');
                         <button type="button" name="google-signin" class="w-100 btn btn-outline-secondary"><i class="fa-brands fa-google me-3"></i>Google</button type="button">
                         <button type="button" name="facebook-signin" class="w-100 btn btn-outline-secondary"><i class="fa-brands fa-facebook me-3"></i>Facebook</button type="button">
                     </div>
-                    <p class="text-center">Don't have an account? <a href="<?= BASE_URL ?>/app/views/pages/signup.php">Register Now</a></p>
+                    <p class="text-center">Don't have an account? <a href="<?= BASE_URL ?>public/signup">Register Now</a></p>
                 </div>
                 </form>
             </div>

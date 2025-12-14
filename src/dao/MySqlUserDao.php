@@ -30,8 +30,8 @@ class MySqlUserDao implements UserDao
 
     public function insert(User $user)
     {
-        $query = "INSERT INTO users (fullname,email, password) 
-        VALUES (:fullname,:lname,:email, :password)";
+        $query = "INSERT INTO users(fullname,email,pass) 
+        VALUES (:fullname,:email,:pass)";
 
         $stmt = $this->pdo->prepare($query);
 
@@ -39,7 +39,7 @@ class MySqlUserDao implements UserDao
             [
                 'fullname' => $user->getName(),
                 'email' => $user->getEmail(),
-                'password' => $user->getPassword()
+                'pass' => $user->getPassword()
             ]
         );
     }

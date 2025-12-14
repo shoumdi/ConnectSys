@@ -1,5 +1,5 @@
 <?php
-define('BASE_URL', '/ConnectSys/');
+define('BASE_URL', '/connectsys/');
 ?>
 
 <!DOCTYPE html>
@@ -30,7 +30,7 @@ define('BASE_URL', '/ConnectSys/');
         <div class="align-items-center col-md-6 row justify-content-center align-items-center">
             <div class="w-75">
                 <h4 class="">Create an account</h4>
-                <form class="d-flex flex-column gap-3" method="POST" action="<?= BASE_URL ?>">
+                <form class="d-flex flex-column gap-3" method="POST" action="<?= BASE_URL ?>public/register">
                     <div class="form-group">
                         <label for="fname">Full name</label>
                         <input type="text" class="form-control" name="fname" aria-required="true">
@@ -48,7 +48,7 @@ define('BASE_URL', '/ConnectSys/');
                     </div>
                     <div class="form-group d-flex flex-column">
                         <label for="fpassword">Password</label>
-                        <input type="password" class="form-control">
+                        <input name="fpassword" type="password" class="form-control">
                         <small name="emailErr" class="form-text text-muted d-none">We'll never share your email with
                             anyone
                             else.</small>
@@ -63,7 +63,7 @@ define('BASE_URL', '/ConnectSys/');
                             <button type="button" name="facebook-signin" class="w-100 btn btn-outline-secondary"><i
                                     class="fa-brands fa-facebook me-3"></i>Facebook</button type="button">
                         </div>
-                        <p class="text-center">Already have an account? <a href="<?= BASE_URL ?>/app/views/pages/login.php">Login Now</a></p>
+                        <p class="text-center">Already have an account? <a href="<?= BASE_URL ?>public/login">Login Now</a></p>
                     </div>
                 </form>
             </div>

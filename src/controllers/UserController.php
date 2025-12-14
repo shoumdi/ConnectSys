@@ -19,7 +19,6 @@ class UserController {
 
     public function showProfile(){
         require_once dirname(__DIR__) . "/views/pages/profile.php";
-
     }
 
     public function showContacts(){

@@ -17,6 +17,6 @@ class UserRepo {
     }
 
     public function save(User $user){
-        
+        $this->dao->insert($user);
     }
 }
