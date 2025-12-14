@@ -1,10 +1,11 @@
 <?php
 
-require_once dirname(__DIR__) . '/app/router/Router.php';
-require_once dirname(__DIR__) . '/app/router/routes.php';
+use App\Utils\Router;
+
+require_once dirname(__DIR__) . '/src/utils/Router.php';
+require_once dirname(__DIR__) . '/config/routes.php';
 
 
-use App\Router\Router;
 
 $router = new Router($routes);
 

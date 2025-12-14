@@ -9,7 +9,7 @@ class Database {
 
     private function __construct()
     {
-        $config = require __DIR__ . '/../config/database.php';
+        $config = require dirname(__DIR__,2) . '/config/database.php';
         $dsn = "mysql:host={$config['host']};dbname={$config['dbname']};charset=utf8";
 
         $this->pdo = new PDO($dsn,$config['user'],$config['pass'],

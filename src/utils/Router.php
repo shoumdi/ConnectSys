@@ -1,5 +1,5 @@
 <?php
-namespace App\Router;
+namespace App\Utils;
 class Router {
     private $routes = []  ;
 

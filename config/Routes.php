@@ -1,5 +1,5 @@
 <?php
-namespace App\Router;
+namespace Config;
 
 use App\Controllers\AuthController;
 use App\Controllers\UserController;
@@ -15,7 +15,7 @@ use App\Middlewares\AuthMiddleware;
 *3.req middlewares
 *4.controller and methode
 */
-require_once dirname(__DIR__) . "/di/Module.php";
+require_once dirname(__DIR__) . "/src/di/Module.php";
 $module = new Module();
 
  $routes = [
