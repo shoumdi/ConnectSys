@@ -12,11 +12,20 @@ class UserController {
         $this->userService = $service;
     }
 
-    public function index(){
+    public function showHome(){
         require_once dirname(__DIR__) . "/views/pages/home.php";
 
     }
 
+    public function showProfile(){
+        require_once dirname(__DIR__) . "/views/pages/profile.php";
+
+    }
+
+    public function showContacts(){
+        require_once dirname(__DIR__) . "/views/pages/contacts.php";
+
+    }
     public function addContact(){
 
         $this->userService->addContact();

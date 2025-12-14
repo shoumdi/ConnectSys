@@ -16,6 +16,7 @@ class Router {
             require_once dirname(__DIR__) . "/views/pages/notfound.php";
             return;
         }
+        // echo $request;
         [$middlewares,$controller, $methodName] = $this->routes[$method][$request];
         $controller->$methodName();
     }

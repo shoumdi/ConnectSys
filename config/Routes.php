@@ -20,13 +20,15 @@ $module = new Module();
 
  $routes = [
     "GET"=>[
-        "/home"=>[[AuthMiddleware::class],$module->provideUserController(),'index'],
-        "/users"=>[[AuthMiddleware::class],UserController::class,'index'],
-        "/login"=>[[AuthMiddleware::class],AuthController::class,'showLogin'],
-        "/contacts"=>[[AuthMiddleware::class],UserController::class,'showContacts'],
+        "/home"=>[[AuthMiddleware::class],$module->provideUserController(),'showHome'],
+        "/profile"=>[[AuthMiddleware::class],$module->provideUserController(),'showprofile'],
+        "/contacts"=>[[AuthMiddleware::class],$module->provideUserController(),'showContacts'],
+        "/login"=>[[AuthMiddleware::class],$module->provideAuthController(),'showLogin'],
+        "/signup"=>[[AuthMiddleware::class],$module->provideAuthController(),'showSignup'],
+        "/logout"=>[[AuthMiddleware::class],$module->provideAuthController(),'logout'],
     ],
     "POST"=>[
-        "/login"=>[[],AuthController::class,'login'],
-        "/register"=>[[],AuthController::class,'register']
+        "/login"=>[[],$module->provideAuthController(),'login'],
+        "/register"=>[[],$module->provideAuthController(),'register']
     ]
  ];
