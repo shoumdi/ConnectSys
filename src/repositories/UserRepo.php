@@ -12,8 +12,11 @@ class UserRepo {
         $this->dao = $dao;
     }
 
-    public function findByEmail($String){
-
+    public function findByEmail(string $email):?User{
+        return $this->dao->getUserByEmail($email);
+    }
+    public function findUserById(int $id):?User{
+        return $this->dao->getUserById($id);
     }
 
     public function save(User $user){

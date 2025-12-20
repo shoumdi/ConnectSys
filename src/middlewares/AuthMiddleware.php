@@ -2,11 +2,27 @@
 
 namespace App\Middlewares;
 
-class AuthMiddleware implements Middleware{
+require_once __DIR__ . '/MiddlewareInterface.php';
 
-    public function intercept($req, callable $next)
+use App\Auth\AuthContext;
+
+class AuthMiddleware implements MiddlewareInterface
+{
+    private AuthContext $auth;
+
+    public function __construct(AuthContext $auth)
     {
-        if($req) exit;
+        $this->auth = $auth;
+    }
+
+    public function intercept(callable $next)
+    {
+
+        if (!$this->auth->isAuthentitcated()) {
+            header("Location: /connectsys/public/login");
+            exit();
+        }
+
         $next();
     }
 }

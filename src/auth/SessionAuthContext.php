@@ -1,5 +1,8 @@
 <?php
 namespace App\Auth;
+
+require_once __DIR__ . "/AuthContext.php";
+
 use App\Auth\AuthContext;
 
 class SessionAuthContext implements AuthContext{
@@ -11,7 +14,8 @@ class SessionAuthContext implements AuthContext{
 
     public function isAuthentitcated(): bool
     {
-        return isset([$_SESSION['user_id']]);
+        return isset($_SESSION['user_id']);
+        // return true;
     }
 
     public function userId(): ?int

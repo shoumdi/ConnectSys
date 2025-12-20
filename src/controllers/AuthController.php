@@ -49,8 +49,8 @@ class AuthController extends Controller
 
     public function login()
     {
-        $email = $_POST['email'] ?? '';
-        $password = $_POST['password'] ?? '';
+        $email = $_POST['femail'] ?? '';
+        $password = $_POST['fpassword'] ?? '';
 
         if (!$email || !$password) {
             http_response_code(400);
@@ -59,7 +59,8 @@ class AuthController extends Controller
         }
 
         if ($this->service->login($email, $password)) {
-            header("Location: /connectsys/public/home");
+            // echo "hjklhgfdghjklh";
+            header("Location: /connectsys/public/contacts");
             exit;
         }
 

@@ -31,7 +31,7 @@ define('BASE_URL', '/connectsys/');
         <div class="align-items-center col-md-6 row justify-content-center align-items-center">
             <div class="w-75">
                 <h4 class="">ConnectSy</h4>
-                <form class="d-flex flex-column gap-3" method="post">
+                <form class="d-flex flex-column gap-3" method="post" action="<?= BASE_URL ?>public/login">
                     <div class="form-group">
                         <label for="femail">Email</label>
                         <input type="email" class="form-control" name="femail">
@@ -40,11 +40,11 @@ define('BASE_URL', '/connectsys/');
                     </div>
                     <div class="form-group d-flex flex-column">
                         <label for="fpassword">Password</label>
-                        <input type="password" class="form-control">
+                        <input name="fpassword" type="password" class="form-control">
                         <small name="emailErr" class="form-text text-muted d-none">We'll never share your email with anyone
                             else.</small>
                     </div>
-                    <input type="submit" class="w-100 btn btn-primary" value="Sign in">
+                    <input type="submit" class="w-100 btn btn-primary" value="Login">
 
                     <div class="d-flex flex-column gap-3">
                     <span class="align-self-center">Or Login with</span>

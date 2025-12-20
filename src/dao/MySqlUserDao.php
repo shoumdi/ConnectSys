@@ -1,10 +1,13 @@
 <?php
 
 namespace App\Dao;
+
 require_once __DIR__ . "/UserDao.php";
+require_once dirname(__DIR__) . "/utils/Mapper.php";
+
 use App\Dao\UserDao;
 use App\Models\User;
-use App\Domain\Entities\Contact;
+use Mapper;
 use PDO;
 
 class MySqlUserDao implements UserDao
@@ -19,13 +22,27 @@ class MySqlUserDao implements UserDao
 
     public function getUserById(int $id): ?User
     {
-        $query = "SELECT * FROM users 
+        $query = "SELECT id,fullname,email,pass FROM users 
         WHERE id = :id";
 
         $stmt = $this->pdo->prepare($query);
-
         $stmt->execute(['id' => $id]);
-        return $stmt->fetch(PDO::FETCH_ASSOC);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        if ($row == null) return null;
+        return Mapper::toUser($row);
+    }
+
+    public function getUserByEmail(string $email): ?User
+    {
+        $query = "SELECT id,fullname,email,pass FROM users 
+        WHERE email = :email";
+
+        $stmt = $this->pdo->prepare($query);
+
+        $stmt->execute(['email' => $email]);
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+        if ($user == null) return null;
+        return Mapper::toUser($user);
     }
 
     public function insert(User $user)
@@ -42,15 +59,5 @@ class MySqlUserDao implements UserDao
                 'pass' => $user->getPassword()
             ]
         );
-    }
-
-    public function update(Contact $contact)
-    {
-        // to do
-    }
-
-    public function delete(int $id): void
-    {
-        //to do
     }
 }

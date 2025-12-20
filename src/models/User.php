@@ -5,22 +5,25 @@ namespace App\Models;
 use UnexpectedValueException;
 
 class User {
-    private int $id;
+    private ?int $id;
     private string $fullName;
     private string $email;
     private string $password;
     public function __construct(
-        string $name,
+        ?int $id,
+        string $fullname,
         string $email,
         string $password,
 
     ){
-        $e = "";
-        if(!$name || strlen($name)<2) $e += "Invalid name";
-        if(!$name || strlen($name)<2) $e += "Invalid name";
-        $this->fullName = $name;
+        $this->id = $id;
+        $this->fullName = $fullname;
         $this->email = $email;
         $this->password = $password;
+    }
+
+    public function getId():?int{
+        return $this->id;
     }
 
     public function getName(){

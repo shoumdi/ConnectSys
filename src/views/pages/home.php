@@ -15,7 +15,7 @@ define('BASE_URL', '/connectsys/');
         .h-100vh {
             height: 100vh !important;
         }
-
+        
         .h-full {
             height: 100% !important;
         }
